@@ -1,1 +1,3 @@
-Welcome to the interview wiki!
+笔试面试知识整理
+
+[基础知识](#basic.md)
