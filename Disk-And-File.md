@@ -110,7 +110,7 @@
 * Linux: ext2/3/4, btrfs, ZFS
 * Mac OS X: HFS+
 
-##### Linux文件权限
+### Linux文件权限
 
 Linux文件采用10个标志位来表示文件权限，如下所示：
 
