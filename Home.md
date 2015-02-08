@@ -1,6 +1,35 @@
-## 笔试面试知识整理
+# 笔试面试知识整理
 
-1. [[基础知识|Basic]]
-2. [[Android|Android]]
-3. [[iOS|iOS]]
-4. [[C/C++|C++]]
+## 基础知识
+
+### 计算机网络
+
+1. [[HTTP|HTTP]]
+2. [[TCP|TCP]]
+3. [[IP|IP]]
+
+### 数据结构与算法
+
+1. [[树|Tree]]
+
+### 体系结构与操作系统
+
+1. [[体系结构基础|Arch]]
+2. [[操作系统基础|OS]]
+3. [[并发技术|Concurrency]]
+4. [[内存管理|Memory-Management]]
+5. [[磁盘与文件|Disk-And-File]]
+
+### 数据库
+
+1. [[事务处理|Transaction]]
+
+### 编译原理
+
+1. [[编译器结构|Compiler-Arch]]
+
+## Android
+
+## iOS
+
+## C/C++
