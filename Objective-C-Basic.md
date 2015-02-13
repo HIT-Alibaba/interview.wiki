@@ -123,7 +123,18 @@ OC中的方法只要声明在@interface里，就可以认为都是公有的。�
 @end
 ```
 
-也就是说，@property 会自动帮实例变量生成 getter 和 setter， 同时进行自动内存管理。
+也就是说，@property 会自动生成 getter 和 setter， 同时进行自动内存管理。
+
+@property 的说明可以有以下几种：
+
+* readwrite 是可读可写特性；需要生成getter方法和setter方法时
+* readonly 是只读特性，只会生成getter方法 不会生成setter方法，不希望属性在类外改变时使用
+* assign 是赋值特性，setter方法将传入参数赋值给实例变量；仅设置变量时；
+* retain 表示持有特性，setter方法将传入参数先保留，再赋值，传入参数的retaincount会+1;
+* copy 表示拷贝特性，setter方法将传入对象复制一份；需要完全一份新的变量时。
+* nonatomic 非原子操作，决定编译器生成的setter getter是否是原子操作，atomic表示多线程安全，一般使用nonatomic，nonatomic编译出的代码更快
+
+默认的 @property 是 readwrite，assign，atomic
 
 ### 参考资料
 
