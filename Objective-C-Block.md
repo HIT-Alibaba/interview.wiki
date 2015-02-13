@@ -1,5 +1,7 @@
 ## Block 基础
 
+### Block 语法
+
 Block 可以认为是一种匿名函数，使用如下语法声明一个 Block 类型：
 
     return_type (^block_name)(parameters)
@@ -29,7 +31,7 @@ double result = multiplyTwoValues(2,4);
 NSLog(@"The result is %f", result);
 ```
 
-## Block 可以捕获外部变量
+### Block 可以捕获外部变量
 
 Block 可以来自外部作用域的变量，这是Block一个很强大的特性。
 
