@@ -206,7 +206,7 @@ KVO的实现依赖于 Objective-C 本身强大的 KVC(Key Value Coding) 特性�
                         change:(NSDictionary *)change
                        context:(void *)context{
     if([keyPath isEqual:@"price"]){
-        NSLog(@">>>>>>>price is changed");
+        NSLog(@"------price is changed------");
         NSLog(@"old price is %@",[change objectForKey:@"old"]);
         NSLog(@"new price is %@",[change objectForKey:@"new"]);
     }
@@ -222,7 +222,7 @@ int main(int argc, const char * argv[]) {
         Book *aBook = [Book new];
         aBook.price = 10.9;
         AClass * a = [[AClass alloc] init:aBook];
-        aBook.price = 11; // 输出pricing is changing
+        aBook.price = 11; // 输出 price is changed
     }
     return 0;
 }
