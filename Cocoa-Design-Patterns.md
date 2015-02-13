@@ -74,6 +74,7 @@ Cocoa 库本身在一些地方也使用了单例模式，例如`[NSNotificationC
     }
     return oper;
 }
+@end
 ```
 
 由于 Objective-C 本身的动态特性，还可以用反射来改写：
@@ -215,6 +216,7 @@ KVO的实现依赖于 Objective-C 本身强大的 KVC(Key Value Coding) 特性�
 - (void)dealloc{
     [self.book removeObserver:self forKeyPath:@"price"];
 }
+@end
 
 // 使用 KVO
 int main(int argc, const char * argv[]) {
