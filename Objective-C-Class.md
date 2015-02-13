@@ -1,6 +1,4 @@
-## 类与对象
-
-### 类方法
+## 类方法
 
 OC中类的方法只有实例方法和静态方法两种：
 
@@ -80,7 +78,7 @@ OC中的方法只要声明在@interface里，就可以认为都是公有的。�
 1. Extension 声明的方法必须在类的主 @implementation 区间内实现，可以避免使用有名 Category 带来的多个不必要的 implementation 段。
 2. 如果 Extension 中声明的方法没有实现，编译器会给出 Warning，使用 Category 则不会。
 
-### 类变量
+## 类变量
 
 苹果推荐在OC中使用 @property 来实现成员变量：
 
@@ -136,9 +134,9 @@ OC中的方法只要声明在@interface里，就可以认为都是公有的。�
 
 默认的 @property 是 readwrite，assign，atomic
 
-### 类的扩展——Protocol, Category 和 Extension
+## 类的扩展——Protocol, Category 和 Extension
 
-#### Protocol 
+### Protocol 
 
 OC是单继承的，OC中的类可以实现多个 protocol 来实现类似 C++ 中多重继承的效果。
 
@@ -157,7 +155,7 @@ Protocol 类似 Java 中的 interface，定义了一个方法列表，这个方�
 
 Delegate（委托）是 Cocoa 中常见的一种设计模式，其实现依赖于 protocol 这个语言特性。
 
-#### Category
+### Category
 
 Category 是一种很灵活的扩展原有类的机制，使用 Category 不需要访问原有类的代码，也无需继承。Category提供了一种简单的方式，来实现类的相关方法的模块化，把不同的类方法分配到不同的类文件中。
 
@@ -186,7 +184,7 @@ Category 常见的使用方法如下：
 @end 
 ```
 
-#### Extension
+### Extension
 
 Extension 可以认为是一种匿名的 Category， Extension 与 Category 有如下几点显著的区别：
 
@@ -194,7 +192,7 @@ Extension 可以认为是一种匿名的 Category， Extension 与 Category 有�
 2. Extension 可以在类中添加新的属性和实例变量，Category 不可以
 3. Extension 里添加的方法必须要有实现
 
-### 类的导入
+## 类的导入
 
 导入类可以使用 `#include` , `#import` 和 `@class` 三种方法，其区别如下：
 
