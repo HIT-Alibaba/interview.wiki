@@ -34,13 +34,13 @@
 
 1. [[Objective-C 类与对象|Objective-C-Class]]
 2. [[Objective-C Block编程|Objective-C-Block]]
-2. [[Objective-C 内存管理|Objective-C-MM]]
-3. [[Objective-C 多线程编程|Objective-C-Multithreading]]
+3. [[Objective-C 内存管理|Objective-C-MM]]
 4. [[Objective-C 消息机制|Objective-C-Message]]
 5. [[Objective-C 自省机制||Objective-C-Introspection]]
-6. [[Cocoa 设计模式|Cocoa-Design-Patterns]]
-3. [[Cocoa 网络编程|Cocoa-Network]]
-4. [[Cocoa 持久化|Cocoa-Serialization]]
+6. [[Objective-C 多线程编程|Objective-C-Multithreading]]
+7. [[Cocoa 设计模式|Cocoa-Design-Patterns]]
+8. [[Cocoa 网络编程|Cocoa-Network]]
+9. [[Cocoa 持久化|Cocoa-Serialization]]
 
 
 ## Android
