@@ -103,10 +103,74 @@ NSLog(@"%f", oper.getResult);
 
 ## 委托模式（Delegate）
 
+委托模式是 Cocoa 中十分常见的设计模式，在 Cocoa 库中被大量的使用。在 Objective-C 中，委托模式通常使用协议（protocol）来实现。
+
+委托模式的示例代码：
+
+```objective-c
+@protocol PrintDelegate <NSObject>
+- (void)print;
+@end
+
+
+@interface AClass : NSObject<PrintDelegate>
+@property id<PrintDelegate> delegate;
+@end
+
+@implementation AClass
+
+-(void)sayHello {
+    [self.delegate print];
+}
+
+-(void)print {
+    NSLog(@"Do Print");
+}
+@end
+
+// 使用 AClass
+int main(int argc, const char * argv[]) {
+    @autoreleasepool {
+        AClass * a = [AClass new];
+        a.delegate = a;
+        [a sayHello];
+    }
+    return 0;
+}
+```
+
+这里对象a的 delegate 设置为自己，也可以是任何一个实现了 `PrintDelegate` 协议的对象。
+
 ## 观察者模式（Observer）
+
+Cocoa 中提供了两种用于实现观察者模式的办法，一直是使用`NSNotification`，另一种是`KVO(Key-Value Observing)`。
+
+### NSNotification
+
+`NSNotification` 基于 Cocoa 自己的消息中心组件 `NSNotificationCenter` 实现。
+
+观察者需要统一在消息中心注册，说明自己要观察哪些值的变化。观察者通过类似下面的函数来进行注册：
+
+```objective-c
+[[NSNotificationCenter defaultCenter] addObserver:self
+				      selector:@selector(printName:)
+				      name: @"messageName"
+				      object:nil];
+```
+
+上面的函数表明把自身注册成 "messageName" 消息的观察者，当有消息时，会调用自己的 `printName` 方法。
+
+消息发送者使用类似下面的函数发送消息：
+
+```objective-c
+[[NSNotificationCenter defaultCenter] postNotificationName:@"messageName"
+				      object:nil
+				      userInfo:nil];
+```
 
 
 ### 参考资料
 
 * [Objective-C中的单例模式](http://arthurchen.blog.51cto.com/2483760/642536/)
 * [iPhone开发笔记——简单工厂模式](http://blog.sina.com.cn/s/blog_58af95150101m362.html)
+* [详解Objective-C中的委托和协议](http://mobile.51cto.com/iphone-283416.htm)
