@@ -185,10 +185,47 @@ KVO的实现依赖于 Objective-C 本身强大的 KVC(Key Value Coding) 特性�
   
 // AClass类
 @class Book;
-@interface AClass : NSObject<PrintDelegate>
+@interface AClass : NSObject
+
 @property (strong) Book *book;
+
 @end
 
+@implementation AClass
+
+- (id)init:(Book *)theBook {
+    if(self = [super init]){
+        self.book = theBook;
+        [self.book addObserver:self forKeyPath:@"price" options:NSKeyValueObservingOptionOld|NSKeyValueObservingOptionNew context:nil];
+    }
+    return self;
+}
+
+- (void)observeValueForKeyPath:(NSString *)keyPath
+                      ofObject:(id)object
+                        change:(NSDictionary *)change
+                       context:(void *)context{
+    if([keyPath isEqual:@"price"]){
+        NSLog(@">>>>>>>price is changed");
+        NSLog(@"old price is %@",[change objectForKey:@"old"]);
+        NSLog(@"new price is %@",[change objectForKey:@"new"]);
+    }
+}
+
+- (void)dealloc{
+    [self.book removeObserver:self forKeyPath:@"price"];
+}
+
+// 使用 KVO
+int main(int argc, const char * argv[]) {
+    @autoreleasepool {
+        Book *aBook = [Book new];
+        aBook.price = 10.9;
+        AClass * a = [[AClass alloc] init:aBook];
+        aBook.price = 11; // 输出pricing is changing
+    }
+    return 0;
+}
 ```
 
 
