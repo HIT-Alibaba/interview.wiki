@@ -136,6 +136,12 @@ OC中的方法只要声明在@interface里，就可以认为都是公有的。�
 
 默认的 @property 是 readwrite，assign，atomic
 
+### Protocal, Category 和 Extension
+
+OC是单继承的，OC中的类可以实现多个 protocol 来实现类似 C++ 中多重继承的效果。
+
+Protocol
+
 ### 参考资料
 
 * [10个Objective-C基础面试题，iOS面试必备](http://www.oschina.net/news/42288/10-objective-c-interview)
