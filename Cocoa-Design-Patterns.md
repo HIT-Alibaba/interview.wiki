@@ -24,3 +24,9 @@ static Singleton *instance = nil;
 } 
 ```
 
+## 委托模式（Delegate）
+
+## 观察者模式（Observer）
+
+
+
