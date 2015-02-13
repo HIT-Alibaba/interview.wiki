@@ -132,7 +132,7 @@ OC中的方法只要声明在@interface里，就可以认为都是公有的。�
 * assign 是赋值特性，setter方法将传入参数赋值给实例变量；仅设置变量时；
 * retain 表示持有特性，setter方法将传入参数先保留，再赋值，传入参数的retaincount会+1;
 * copy 表示拷贝特性，setter方法将传入对象复制一份；需要完全一份新的变量时。
-* nonatomic 非原子操作，决定编译器生成的setter getter是否是原子操作，atomic表示多线程安全，一般使用nonatomic，nonatomic编译出的代码更快
+* nonatomic 和 atomic ，决定编译器生成的setter getter是否是原子操作。 atomic 表示使用原子操作，可以在一定程度上保证线程安全，一般使用nonatomic，nonatomic编译出的代码更快
 
 默认的 @property 是 readwrite，assign，atomic
 
