@@ -87,12 +87,43 @@ OC中的方法只要声明在@interface里，就可以认为都是公有的。�
 ```objective-c
 @interface AClass : NSObject
 
-@property NSString *name;
+@property (nonatomic, copy) NSString *name;
 
 @end
 ```
 
-使用@property声明的变量可以使用`.`来获取和修改
+使用@property声明的变量可以使用`实例名.变量名`来获取和修改。
+
+@property可以看做是一种语法糖，在 MRC 下，使用 @property 可以看成实现了下面的代码：
+
+```objective-c
+// AClass.h
+@interface AClass : NSObject{
+@public
+    NSString *_name;
+}
+
+-(NSString*) name;
+-(void) setName:(NSString*)newName;
+@end
+
+// AClass.m
+@implementation AClass
+
+-(NSString*) name{
+    return _name;
+}
+
+-(void) setName:(NSString *)name{
+    if (_name != name) {
+        [_name release];
+        _name = [name copy];
+    }
+}
+@end
+```
+
+也就是说，@property 会自动帮实例变量生成 getter 和 setter， 同时进行自动内存管理。
 
 ### 参考资料
 
