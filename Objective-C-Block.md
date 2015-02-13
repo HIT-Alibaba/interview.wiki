@@ -29,3 +29,23 @@ double result = multiplyTwoValues(2,4);
 NSLog(@"The result is %f", result);
 ```
 
+## Block 可以捕获外部变量
+
+Block 可以来自外部作用域的变量，这是Block一个很强大的特性。
+
+```objective-c
+- (void)testMethod {
+    int anInteger = 42;
+    void (^testBlock)(void) = ^{
+        NSLog(@"Integer is: %i", anInteger);
+    };
+    testBlock();
+}
+```
+
+
+默认情况下，Block 中捕获的到变量是不能修改的，如果想修改，需要使用`__block`来声明：
+
+```objective-c
+__block int anInteger = 42;
+```
