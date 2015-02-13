@@ -200,13 +200,17 @@ Extension 可以认为是一种匿名的 Category， Extension 与 Category 有�
 
 * `#import`是Objective-C导入头文件的关键字，`#include`是C/C++导入头文件的关键字
 * 使用`#import`头文件会自动只导入一次，不会重复导入，相当于`#include`和`#pragma once`；
-* `@class`告诉编译器某个类的声明，当执行时，才去查看类的实现文件，可以解决头文件的相互包含问题；
+* `@class`告诉编译器需要知道某个类的声明，可以解决头文件的相互包含问题；
+
+`@class`是放在interface中的，只是在引用一个类，将这个被引用类作为一个类型使用。在实现文件中，如果需要引用到被引用类的实体变量或者方法时，还需要使用`#import`方式引入被引用类。
 
 
 ### 参考资料
 
+* [iOS开发基础面试题系列](http://blog.csdn.net/xunyn/article/details/8302787)
 * [10个Objective-C基础面试题，iOS面试必备](http://www.oschina.net/news/42288/10-objective-c-interview)
 * [Objective-C中“私有方法”的实现"](http://blog.sina.com.cn/s/blog_74e9d98d01013au8.html)
 * [Objective-C中@property详解](http://www.cnblogs.com/andyque/archive/2011/08/03/2125728.html)
 * [Objective-C中的protocol和delegate](http://www.cnblogs.com/whyandinside/archive/2013/02/28/2937217.html)
 * [Objective-C——消息，Category 与 Protocol](http://www.cnblogs.com/chijianqiang/archive/2012/06/22/objc-category-protocol.html)
+* [深入理解Objective-C中的@class](http://www.cnblogs.com/martin1009/archive/2012/06/24/2560218.html)
