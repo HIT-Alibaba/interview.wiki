@@ -1,6 +1,6 @@
 ## 类与对象
 
-### 类的方法
+### 类方法
 
 OC中类的方法只有实例方法和静态方法两种：
 
@@ -136,7 +136,7 @@ OC中的方法只要声明在@interface里，就可以认为都是公有的。�
 
 默认的 @property 是 readwrite，assign，atomic
 
-### Protocol, Category 和 Extension
+### 类的扩展——Protocol, Category 和 Extension
 
 #### Protocol 
 
@@ -193,6 +193,14 @@ Extension 可以认为是一种匿名的 Category， Extension 与 Category 有�
 1. 使用 Extension 必须有原有类的源码
 2. Extension 可以在类中添加新的属性和实例变量，Category 不可以
 3. Extension 里添加的方法必须要有实现
+
+### 类的导入
+
+导入类可以使用 `#include` , `#import` 和 `@class` 三种方法，其区别如下：
+
+* `#import`是Objective-C导入头文件的关键字，`#include`是C/C++导入头文件的关键字
+* 使用`#import`头文件会自动只导入一次，不会重复导入，相当于`#include`和`#pragma once`；
+* `@class`告诉编译器某个类的声明，当执行时，才去查看类的实现文件，可以解决头文件的相互包含问题；
 
 
 ### 参考资料
