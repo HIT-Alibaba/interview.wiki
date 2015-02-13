@@ -32,15 +32,15 @@
 
 ## iOS
 
-1. [[Objective-C类与对象|Objective-C-Class]]
+1. [[Objective-C 类与对象|Objective-C-Class]]
 2. [[Objective-C Block编程|Objective-C-Block]]
-2. [[Objective-C内存管理|Objective-C-MM]]
-3. [[Objective-C多线程编程|Objective-C-Multithreading]]
-4. [[Objective-C消息机制|Objective-C-Message]]
-5. [[Objective-C自省机制||Objective-C-Introspection]]
-6. [[Cocoa设计模式|Cocoa-Design-Patterns]]
-3. [[Cocoa网络编程|Cocoa-Network]]
-4. [[Cocoa持久化|Cocoa-Serialization]]
+2. [[Objective-C 内存管理|Objective-C-MM]]
+3. [[Objective-C 多线程编程|Objective-C-Multithreading]]
+4. [[Objective-C 消息机制|Objective-C-Message]]
+5. [[Objective-C 自省机制||Objective-C-Introspection]]
+6. [[Cocoa 设计模式|Cocoa-Design-Patterns]]
+3. [[Cocoa 网络编程|Cocoa-Network]]
+4. [[Cocoa 持久化|Cocoa-Serialization]]
 
 
 ## Android
