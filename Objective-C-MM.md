@@ -117,3 +117,4 @@ __strong Number* num = [[Number alloc] init];
 ### 参考资料
 
 * [Objective-C内存管理MRC与ARC](http://blog.csdn.net/fightingbull/article/details/8098133)
+* [10个Objective-C基础面试题，iOS面试必备](http://www.oschina.net/news/42288/10-objective-c-interview)
