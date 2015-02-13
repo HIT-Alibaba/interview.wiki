@@ -32,6 +32,8 @@
 
 ## iOS
 
+部分内容翻译自：https://github.com/AustinChou/My-Knowledge-Base/wiki iOS开发部分
+
 ### Objective-C
 
 1. [[Objective-C 类与对象|Objective-C-Class]]
