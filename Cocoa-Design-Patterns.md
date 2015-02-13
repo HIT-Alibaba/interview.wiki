@@ -24,9 +24,16 @@ static Singleton *instance = nil;
 } 
 ```
 
+Cocoa 库本身在一些地方也使用了单例模式，例如`[NSNotificationCenter defaultCenter]`，`[UIColor redColor]`等。
+
+## 工厂模式（Factory）
+
 ## 委托模式（Delegate）
 
 ## 观察者模式（Observer）
 
 
+### 参考资料
+
+* [Objective-C中的单例模式](http://arthurchen.blog.51cto.com/2483760/642536/)
 
