@@ -154,9 +154,9 @@ Cocoa 中提供了两种用于实现观察者模式的办法，一直是使用`N
 
 ```objective-c
 [[NSNotificationCenter defaultCenter] addObserver:self
-				      selector:@selector(printName:)
-				      name: @"messageName"
-				      object:nil];
+				         selector:@selector(printName:)
+				             name: @"messageName"
+				           object:nil];
 ```
 
 上面的函数表明把自身注册成 "messageName" 消息的观察者，当有消息时，会调用自己的 `printName` 方法。
@@ -165,8 +165,8 @@ Cocoa 中提供了两种用于实现观察者模式的办法，一直是使用`N
 
 ```objective-c
 [[NSNotificationCenter defaultCenter] postNotificationName:@"messageName"
-				      object:nil
-				      userInfo:nil];
+				                    object:nil
+				                  userInfo:nil];
 ```
 
 ### KVO(Key Value Observing)
