@@ -1,4 +1,4 @@
-## Block 语法
+## Block 基础
 
 Block 可以认为是一种匿名函数，使用如下语法声明一个 Block 类型：
 
@@ -28,3 +28,4 @@ double result = multiplyTwoValues(2,4);
 
 NSLog(@"The result is %f", result);
 ```
+
