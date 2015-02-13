@@ -32,7 +32,7 @@
 
 ## iOS
 
-部分内容翻译自：https://github.com/AustinChou/My-Knowledge-Base/wiki iOS开发部分
+部分内容翻译自：[AustinChou/My-Knowledge-Base](https://github.com/AustinChou/My-Knowledge-Base/wiki) iOS/Mac 开发部分
 
 ### Objective-C
 
