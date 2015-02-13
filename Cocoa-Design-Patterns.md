@@ -143,7 +143,7 @@ int main(int argc, const char * argv[]) {
 
 ## 观察者模式（Observer）
 
-Cocoa 中提供了两种用于实现观察者模式的办法，一直是使用`NSNotification`，另一种是`KVO(Key-Value Observing)`。
+Cocoa 中提供了两种用于实现观察者模式的办法，一直是使用`NSNotification`，另一种是`KVO(Key Value Observing)`。
 
 ### NSNotification
 
@@ -168,9 +168,35 @@ Cocoa 中提供了两种用于实现观察者模式的办法，一直是使用`N
 				      userInfo:nil];
 ```
 
+### KVO(Key Value Observing)
+
+KVO的实现依赖于 Objective-C 本身强大的 KVC(Key Value Coding) 特性，可以实现对于某个属性变化的动态监测。
+
+示例代码如下：
+
+```objective-c
+// Book类
+@interface Book : NSObject
+
+@property NSString *name;
+@property CGFloat price;
+
+@end
+  
+// AClass类
+@class Book;
+@interface AClass : NSObject<PrintDelegate>
+@property (strong) Book *book;
+@end
+
+```
+
 
 ### 参考资料
 
 * [Objective-C中的单例模式](http://arthurchen.blog.51cto.com/2483760/642536/)
 * [iPhone开发笔记——简单工厂模式](http://blog.sina.com.cn/s/blog_58af95150101m362.html)
 * [详解Objective-C中的委托和协议](http://mobile.51cto.com/iphone-283416.htm)
+* [Objective-C中Observer模式的实现](http://blog.csdn.net/zshtiger2414/article/details/6409695)
+* [Objective-C KVO编程](http://blog.csdn.net/kindazrael/article/details/7961601)
+* [iOS开发系列——Objective-C开发之KVC，KVO](http://www.cnblogs.com/kenshincui/p/3871178.html)
