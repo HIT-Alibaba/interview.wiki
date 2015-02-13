@@ -31,6 +31,10 @@ double result = multiplyTwoValues(2,4);
 NSLog(@"The result is %f", result);
 ```
 
+同时，Block 也是一种 Objective-C 对象，可以用于赋值，当做参数传递，也可以放入 NSArray 和 NSDictionary 中。
+
+**注意**：当用于函数参数时，Block 应该放在参数列表的最后一个。
+
 ### Block 可以捕获外部变量
 
 Block 可以来自外部作用域的变量，这是Block一个很强大的特性。
@@ -51,3 +55,5 @@ Block 可以来自外部作用域的变量，这是Block一个很强大的特性
 ```objective-c
 __block int anInteger = 42;
 ```
+
+**注意**： 使用 Block 在类中捕获`self`，以及类似的操作很容易造成强引用循环，因此使用 Block 时要格外注意。
