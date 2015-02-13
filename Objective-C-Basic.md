@@ -136,14 +136,69 @@ OC中的方法只要声明在@interface里，就可以认为都是公有的。�
 
 默认的 @property 是 readwrite，assign，atomic
 
-### Protocal, Category 和 Extension
+### Protocol, Category 和 Extension
+
+#### Protocol 
 
 OC是单继承的，OC中的类可以实现多个 protocol 来实现类似 C++ 中多重继承的效果。
 
-Protocol
+Protocol 类似 Java 中的 interface，定义了一个方法列表，这个方法列表中的方法可以使用@required @optional 标注，以表示该方法是否是客户类必须要实现的方法。 一个 protocol 可以继承其他的 protocol 。
+
+```objective-c
+@protocol TestProtocol<NSObject> // NSObject也是一个 Protocol，这里即继承 NSObject 里的方法
+-(void)Print;               
+@end
+
+@interface B : NSObject<TestProtocol>
+-(void)Print; // 默认方法是@required的，即必须实现
+@end
+
+```
+
+Delegate（委托）是 Cocoa 中常见的一种设计模式，其实现依赖于 protocol 这个语言特性。
+
+#### Category
+
+Category 是一种很灵活的扩展原有类的机制，使用 Category 不需要访问原有类的代码，也无需继承。Category提供了一种简单的方式，来实现类的相关方法的模块化，把不同的类方法分配到不同的类文件中。
+
+Category 常见的使用方法如下：
+
+```objective-c
+// SomeClass.h
+@interface SomeClass : NSObject{
+}
+-(void) print;
+@end 
+
+// SomeClass+Hello.h
+#import "SomeClass.h"
+ 
+@interface SomeClass (Hello)
+-(void)hello;
+@end
+
+// 实现
+#import "SomeClass+Hello.h"
+@implementationSomeClass (Hello)
+-(void)hello{
+    NSLog (@"name：%@ ", @"Jacky");
+}
+@end 
+```
+
+#### Extension
+
+Extension 可以认为是一种匿名的 Category， Extension 与 Category 有如下几点显著的区别：
+
+1. 使用 Extension 必须有原有类的源码
+2. Extension 可以在类中添加新的属性和实例变量，Category 不可以
+3. Extension 里添加的方法必须要有实现
+
 
 ### 参考资料
 
 * [10个Objective-C基础面试题，iOS面试必备](http://www.oschina.net/news/42288/10-objective-c-interview)
 * [Objective-C中“私有方法”的实现"](http://blog.sina.com.cn/s/blog_74e9d98d01013au8.html)
 * [Objective-C中@property详解](http://www.cnblogs.com/andyque/archive/2011/08/03/2125728.html)
+* [Objective-C中的protocol和delegate](http://www.cnblogs.com/whyandinside/archive/2013/02/28/2937217.html)
+* [Objective-C——消息，Category 与 Protocol](http://www.cnblogs.com/chijianqiang/archive/2012/06/22/objc-category-protocol.html)
