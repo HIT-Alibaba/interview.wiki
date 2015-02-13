@@ -9,7 +9,7 @@ Cocoa 中网络编程层次结构分为三层，自上而下分别是：
 
 CoreFoundation 中提供了一个类 NSURLConnection ，用于处理用户的网络请求，NSURLConnection 基本可以满足我们大多数的网络请求操作。
 
-* 同步请求，使用 sendAsynchronousRequest 方法
+#### 同步请求，使用 sendAsynchronousRequest 方法
 
 ```objective-c
 + (NSData *)sendSynchronousRequest:(NSURLRequest *)request 
@@ -20,7 +20,7 @@ CoreFoundation 中提供了一个类 NSURLConnection ，用于处理用户的网
 
 这个同步请求是阻塞的，并且不可以中途 cancel 掉。我们可以将同步请求放到主线程之外的线程中，执行效果也会类似于异步，比如放到 GCD 的 dispatch_async 里面执行。
 
-* 异步请求，使用 sendAsynchronousRequest
+#### 异步请求，使用 sendAsynchronousRequest
 
 ```objective-c
 + (void)sendAsynchronousRequest:(NSURLRequest*) request
@@ -29,7 +29,7 @@ CoreFoundation 中提供了一个类 NSURLConnection ，用于处理用户的网
 ```
 这个异步请求是非阻塞的，异步执行后把结果通过 block 回调回来，不能中途 cancel 掉
 
-* 异步请求，使用委托
+#### 异步请求，使用委托
 
 首先初始化请求：
 
