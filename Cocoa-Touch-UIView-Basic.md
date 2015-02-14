@@ -15,6 +15,32 @@ UIView 是按需绘制的，当整个视图或者视图的一部分由于布局�
 当视图内容发生变化时，需要调用`setNeedsDisplay`或者`setNeedsDisplayInRect:`方法，告诉系统该重新绘制这个视图了。调用这个方法之后，系统会在下一个绘制周期更新这个视图的内容。由于系统要等到下一个绘制周期才真正进行绘制，可以一次性对多个视图调用`setNeedsDisplay`，它们会同时被更新。
 
 
+### 视图的几何属性
+
+视图有 frame，center，bounds 等几个基本几何属性，其中 frame 和 center 都是相对于父视图的，bounds 是相对于自身的
+
+### 视图的 ContentMode
+
+视图在初次绘制完成后，系统会对绘制结果进行快照，尽可能地使用快照，避免重新绘制。如果视图的几何属性发生改变，系统会根据视图的 contentMode 来决定如何改变显示效果。
+
+默认的 contentMode 是 `UIViewContentModeScaleToFill` ，系统会拉伸当前的快照，使其符合新的 frame 尺寸。大部分 contentMode 都会对当前的快照进行拉伸或者移动等操作。如果需要重新绘制，可以把 contentMode 设置为 `UIViewContentModeRedraw`，强制视图在改变大小之类的操作时调用`drawRect:`重绘。
+
+
+### 动画
+
+可以以动画的形式改变视图的下面这些属性，只需要告诉系统动画开始和结束时的数值，系统会自动处理中间的过渡过程。
+
+* frame
+* bounds
+* center
+* transform
+* alpha
+* backgroundColor
+* contentStretch
+
+## 布局和视图管理
+
+## 事件处理
 
 ### 参考资料
 
