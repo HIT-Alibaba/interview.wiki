@@ -79,7 +79,7 @@ UIView 是按需绘制的，当整个视图或者视图的一部分由于布局�
 
 #### Constraint
 
-Constraint 是另一种用于自动布局的方法。本质上，Constraint 就是对 UIView 直接两个属性的一个约束：
+Constraint 是另一种用于自动布局的方法。本质上，Constraint 就是对 UIView 之间两个属性的一个约束：
 
     attribute1 == multiplier × attribute2 + constant
 
