@@ -83,11 +83,21 @@ Constraint 是另一种用于自动布局的方法。本质上，Constraint 就�
 
     attribute1 == multiplier × attribute2 + constant
 
-其中不一定是等于关系，可以是大于等于等关系。
+其中方程两边不一定是等于关系，也可以是大于等于之类的关系。
 
 Constraint 比 AutoResizing 更加灵活和强大，可以实现复杂的子视图布局。
 
 ## 事件处理
+
+UIView 是 UIResponder 的子类，可以响应触控事件。
+
+通常可以使用`addGestureRecognizer:`添加手势识别器来响应触控事件，如果需要手动处理，则按需要重载 UIView 中的下面四个函数：
+
+* `touchesBegan:withEvent:`
+* `touchesMoved:withEvent:`
+* `touchesEnded:withEvent:`
+* `touchesCancelled:withEvent:`
+
 
 ### 参考资料
 
