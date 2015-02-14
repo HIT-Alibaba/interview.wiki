@@ -3,7 +3,7 @@ UIView 表示屏幕上的一块矩形区域，负责渲染区域的内容，并�
 UIView 可以负责以下几种任务：
 
 * 绘制和动画
-* 布局和视图管理
+* 布局和子视图管理
 * 事件处理
 
 ## 绘制和动画
@@ -21,7 +21,7 @@ UIView 是按需绘制的，当整个视图或者视图的一部分由于布局�
 
 ### 视图的 ContentMode
 
-视图在初次绘制完成后，系统会对绘制结果进行快照，尽可能地使用快照，避免重新绘制。如果视图的几何属性发生改变，系统会根据视图的 contentMode 来决定如何改变显示效果。
+视图在初次绘制完成后，系统会对绘制结果进行快照，之后尽可能地使用快照，避免重新绘制。如果视图的几何属性发生改变，系统会根据视图的 contentMode 来决定如何改变显示效果。
 
 默认的 contentMode 是 `UIViewContentModeScaleToFill` ，系统会拉伸当前的快照，使其符合新的 frame 尺寸。大部分 contentMode 都会对当前的快照进行拉伸或者移动等操作。如果需要重新绘制，可以把 contentMode 设置为 `UIViewContentModeRedraw`，强制视图在改变大小之类的操作时调用`drawRect:`重绘。
 
@@ -38,10 +38,21 @@ UIView 是按需绘制的，当整个视图或者视图的一部分由于布局�
 * backgroundColor
 * contentStretch
 
-## 布局和视图管理
+## 布局和子视图管理
+
+除了提供视图本身的内容之外，一个视图也可以表现得像一个容器。当一个视图包含其他视图时，两个视图之间就创建了一个父子关系。在这个关系中子视图被称为 subView ，父视图被称为 superView 。一个视图可以保护多个子视图，它们被存放在这个视图的 `subviews` 数组里。添加，删除，以及操作这些子视图的相对位置的函数如下：
+
+* `addSubview:`
+* `insertSubview:...`
+* `bringSubviewToFront:`
+* `sendSubviewToBack:`
+* `exchangeSubviewAtIndex:withSubviewAtIndex:`
+* `removeFromSuperview`（子视图调用）
+
 
 ## 事件处理
 
 ### 参考资料
 
 * [UIView详解](http://blog.csdn.net/chengyingzhilian/article/details/7894276)
+* [UIView你知道多少](http://www.cnblogs.com/likwo/archive/2011/06/18/2084192.html)
