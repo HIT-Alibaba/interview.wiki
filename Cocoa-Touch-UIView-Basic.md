@@ -49,6 +49,43 @@ UIView 是按需绘制的，当整个视图或者视图的一部分由于布局�
 * `exchangeSubviewAtIndex:withSubviewAtIndex:`
 * `removeFromSuperview`（子视图调用）
 
+### AutoResizing 和 Constraint
+
+当一个视图的大小改变时，它的子视图的位置和大小也需要相应地改变。UIView 支持自动布局，也可以手动对子视图进行布局。
+
+当下列这些事件发生时，需要进行布局操作：
+
+* 视图的 bounds 大小改变#
+* 用户界面旋转，通常会导致根视图控制器的大小改变
+* 视图的 layer 层的 Core Animation sublayers 发生改变
+* 程序调用视图的`setNeedsLayout`或`layoutIfNeeded`方法 
+* 程序调用视图 layer 的`setNeedsLayout`方法
+
+#### Autoresizing
+
+视图的`autoresizesSubviews`属性决定了在视图大小发生变化时，如何自动调节子视图。
+
+可以使用的掩码如下：
+
+* UIViewAutoresizingNone
+* UIViewAutoresizingFlexibleHeight
+* UIViewAutoresizingFlexibleWidth
+* UIViewAutoresizingFlexibleLeftMargin
+* UIViewAutoresizingFlexibleRightMargin
+* UIViewAutoresizingFlexibleBottomMargin
+* UIViewAutoresizingFlexibleTopMargin
+
+可以通过位运算符将它们组合起来，例如`UIViewAutoresizingFlexibleHeight|UIViewAutoresizingFlexibleWidth`。
+
+#### Constraint
+
+Constraint 是另一种用于自动布局的方法。本质上，Constraint 就是对 UIView 直接两个属性的一个约束：
+
+    attribute1 == multiplier × attribute2 + constant
+
+其中不一定是等于关系，可以是大于等于等关系。
+
+Constraint 比 AutoResizing 更加灵活和强大，可以实现复杂的子视图布局。
 
 ## 事件处理
 
