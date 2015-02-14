@@ -30,7 +30,7 @@
 
 ### 设计模式
 
-## iOS
+## iOS/Mac
 
 部分内容翻译自：[AustinChou/My-Knowledge-Base](https://github.com/AustinChou/My-Knowledge-Base/wiki) iOS/Mac 开发部分
 
@@ -50,6 +50,9 @@
 3. [[Cocoa 多线程编程|Cocoa-Multithreading]]
 4. [[Cocoa 持久化|Cocoa-Serialization]]
 
+### CocoaTouch
+
+1. [[CocoaTouch UIView初步|Cocoa-Touch-UIView-Basic]]
 
 ## Android
 
