@@ -17,7 +17,7 @@ UIView 是按需绘制的，当整个视图或者视图的一部分由于布局�
 
 ### 视图的几何属性
 
-视图有 frame，center，bounds 等几个基本几何属性，其中 frame 和 center 都是相对于父视图的，bounds 是相对于自身的
+视图有 frame，center，bounds 等几个基本几何属性，其中 frame 和 center 的坐标位置都是相对于父视图的，bounds 是相对于自身的。
 
 ### 视图的 ContentMode
 
