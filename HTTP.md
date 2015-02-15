@@ -49,6 +49,20 @@ HTTP定义了与服务器交互的不同方法，最基本的方法有4种，分
 
 由于 HTTP 1.0 没有官方的 Keep-Alive 规范，并且也已经基本被淘汰，以下讨论均是针对 HTTP 1.1 标准中的 Keep-Alive 展开的。
 
+### HTTP Pipelining（HTTP 管线化）
+
+默认情况下 HTTP 协议中每个传输层连接只能承载一个 HTTP 请求和响应，浏览器会在收到上一个请求的响应之后，再发送下一个请求。在使用持久连接的情况下，某个连接上消息的传递类似于`请求1 -> 响应1 -> 请求2 -> 响应2 -> 请求3 -> 响应3`。
+
+HTTP Pipelining（管线化）是将多个 HTTP 请求整批提交的技术，在传送过程中不需等待服务端的回应。使用 HTTP Pipelining 技术之后，某个连接上的消息变成了类似这样`请求1 -> 请求2 -> 请求3 -> 响应1 -> 响应2 -> 响应3`。
+
+注意下面几点：
+
+* 管线化机制通过持久连接（persistent connection）完成，仅 HTTP/1.1 支持此技术（HTTP/1.0不支持）
+* 只有 GET 和 HEAD 请求可以进行管线化，而 POST 则有所限制
+* 初次创建连接时不应启动管线机制，因为对方（服务器）不一定支持 HTTP/1.1 版本的协议
+* 管线化不影响响应到来的顺序，例如上面的例子，响应到来的顺序和请求发送的顺序仍然是一直的
+* 现代浏览器如 Chrome 和 Firefox 默认并未开启管线化
+
 注意：
 
 * HTTP Keep-Alive 简单说就是保持当前的TCP连接，避免了重新建立连接
@@ -186,6 +200,7 @@ HTTP定义了与服务器交互的不同方法，最基本的方法有4种，分
 * [浅谈HTTP中Get与Post的区别](http://www.cnblogs.com/hyddd/archive/2009/03/31/1426026.html)
 * [HTTP中的长连接与短连接](http://www.cnblogs.com/cswuyg/p/3653263.html)
 * [HTTP Keep-Alive模式](http://www.cnblogs.com/skynet/archive/2010/12/11/1903347.html)
+* [HTTP 管线化(HTTP pipelining](http://blog.csdn.net/dongzhiquan/article/details/6114040)
 * [HTTP协议及其POST与GET操作差异 & C#中如何使用POST、GET等](http://www.cnblogs.com/skynet/archive/2010/05/18/1738301.html)
 * [会话跟踪](http://blog.163.com/chfyljt@126/blog/static/11758032520127302714624/)
 * [总结 XSS 与 CSRF 两种跨站攻击](https://blog.tonyseek.com/post/introduce-to-xss-and-csrf/)
