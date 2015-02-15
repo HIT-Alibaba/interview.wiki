@@ -51,7 +51,7 @@ HTTP定义了与服务器交互的不同方法，最基本的方法有4种，分
 
 注意：
 
-* HTTP Keep-Alive 简单说就是保持当前的TCP连接，避免了重新建立连接
+* HTTP Keep-Alive 简单说就是保持当前的TCP连接，避免了重新建立连接。
 
 * HTTP 长连接不可能一直保持，例如 `Keep-Alive: timeout=5, max=100`，表示这个TCP通道可以保持20秒，max=100，表示这个长连接最多接收100次请求就断开。
 
@@ -199,7 +199,7 @@ HTTP Pipelining（管线化）是将多个 HTTP 请求整批提交的技术，�
 * [浅谈HTTP中Get与Post的区别](http://www.cnblogs.com/hyddd/archive/2009/03/31/1426026.html)
 * [HTTP中的长连接与短连接](http://www.cnblogs.com/cswuyg/p/3653263.html)
 * [HTTP Keep-Alive模式](http://www.cnblogs.com/skynet/archive/2010/12/11/1903347.html)
-* [HTTP 管线化(HTTP pipelining](http://blog.csdn.net/dongzhiquan/article/details/6114040)
+* [HTTP 管线化(HTTP pipelining)](http://blog.csdn.net/dongzhiquan/article/details/6114040)
 * [HTTP协议及其POST与GET操作差异 & C#中如何使用POST、GET等](http://www.cnblogs.com/skynet/archive/2010/05/18/1738301.html)
 * [会话跟踪](http://blog.163.com/chfyljt@126/blog/static/11758032520127302714624/)
 * [总结 XSS 与 CSRF 两种跨站攻击](https://blog.tonyseek.com/post/introduce-to-xss-and-csrf/)
