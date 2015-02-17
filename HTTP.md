@@ -5,6 +5,8 @@
 
 ## HTTP报文
 
+### 请求报文
+
 HTTP定义了与服务器交互的不同方法，最基本的方法有4种，分别是`GET`，`POST`，`PUT`，`DELETE`。`URL`全称是资源描述符，我们可以这样认为：一个`URL`地址，它用于描述一个网络上的资源，而 HTTP 中的`GET`，`POST`，`PUT`，`DELETE`就对应着对这个资源的查，改，增，删4个操作。
 
 1. GET用于信息获取，而且应该是安全的和幂等的。
@@ -38,6 +40,37 @@ HTTP定义了与服务器交互的不同方法，最基本的方法有4种，分
     * GET可提交的数据量受到URL长度的限制，HTTP协议规范没有对URL长度进行限制。这个限制是特定的浏览器及服务器对它的限制
     * 理论上讲，POST是没有大小限制的，HTTP协议规范也没有进行大小限制，出于安全考虑，服务器软件在实现时会做一定限制
     * 参考上面的报文示例，可以发现GET和POST数据内容是一模一样的，只是位置不同，一个在URL里，一个在HTTP包的包体里
+
+### 响应报文
+
+HTTP 响应与 HTTP 请求相似，HTTP响应也由3个部分构成，分别是：
+
+* 状态行
+* 响应头(Response Header)
+* 响应正文
+
+状态行由协议版本、数字形式的状态代码、及相应的状态描述，各元素之间以空格分隔。
+
+常见的状态码有如下几种：
+
+* `200 OK` 客户端请求成功
+* `400 Bad Request` 由于客户端请求有语法错误，不能被服务器所理解。
+* `401 Unauthonzed` 请求未经授权。这个状态代码必须和WWW-Authenticate报头域一起使用
+* `403 Forbidden` 服务器收到请求，但是拒绝提供服务。服务器通常会在响应正文中给出不提供服务的原因
+* `404 Not Found` 请求的资源不存在，例如，输入了错误的URL
+* `500 Internal Server Error` 服务器发生不可预期的错误，导致无法完成客户端的请求。
+* `503 Service Unavailable` 服务器当前不能够处理客户端的请求，在一段时间之后，服务器可能会恢复正常。
+
+下面是一个HTTP响应的例子：
+
+    HTTP/1.1 200 OK
+
+    Server:Apache Tomcat/5.0.12
+    Date:Mon,6Oct2003 13:23:42 GMT
+    Content-Length:112
+    
+    <html>...
+
 
 ## 持久连接
 
@@ -200,6 +233,7 @@ HTTP Pipelining（管线化）是将多个 HTTP 请求整批提交的技术，�
 ### 参考资料
 
 * [浅谈HTTP中Get与Post的区别](http://www.cnblogs.com/hyddd/archive/2009/03/31/1426026.html)
+* [http请求与http响应详细解析](http://www.cnblogs.com/loveyakamoz/archive/2011/07/22/2113614.html)
 * [HTTP中的长连接与短连接](http://www.cnblogs.com/cswuyg/p/3653263.html)
 * [HTTP Keep-Alive模式](http://www.cnblogs.com/skynet/archive/2010/12/11/1903347.html)
 * [HTTP 管线化(HTTP pipelining)](http://blog.csdn.net/dongzhiquan/article/details/6114040)
