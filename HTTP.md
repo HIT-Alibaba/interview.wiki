@@ -41,6 +41,7 @@ HTTP定义了与服务器交互的不同方法，最基本的方法有4种，分
     * 理论上讲，POST是没有大小限制的，HTTP协议规范也没有进行大小限制，出于安全考虑，服务器软件在实现时会做一定限制
     * 参考上面的报文示例，可以发现GET和POST数据内容是一模一样的，只是位置不同，一个在URL里，一个在HTTP包的包体里
 
+
 ### 响应报文
 
 HTTP 响应与 HTTP 请求相似，HTTP响应也由3个部分构成，分别是：
@@ -72,6 +73,40 @@ HTTP 响应与 HTTP 请求相似，HTTP响应也由3个部分构成，分别是�
     <html>...
 
 
+### 条件 GET
+
+HTTP 条件 GET 是 HTTP 协议为了减少不必要的带宽浪费，提出的一种方案。详见 [RFC2616](http://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html) 。
+
+1. HTTP 条件 GET 使用的时机？
+
+    客户端之前已经访问过某网站，并打算再次访问该网站。
+    
+2. HTTP 条件 GET 使用的方法？
+    
+    客户端向服务器发送一个包询问是否在上一次访问网站的时间后是否更改了页面，如果服务器没有更新，显然不需要把整个网页传给客户端，客户端只要使用本地缓存即可，如果服务器对照客户端给出的时间已经更新了客户端请求的网页，则发送这个更新了的网页给用户。
+    
+   下面是一个具体的发送接受报文示例：
+   
+   客户端发送请求：
+   
+        GET / HTTP/1.1  
+        Host: www.sina.com.cn:80  
+        If-Modified-Since:Thu, 4 Feb 2010 20:39:13 GMT  
+        Connection: Close  
+   
+   第一次请求时，服务器端返回请求数据，之后的请求，服务器根据请求中的 `If-Modified-Since` 字段判断响应文件没有更新，如果没有更新，服务器返回一个 `304 Not Modified`响应，告诉浏览器请求的资源在浏览器上没有更新，可以使用已缓存的上次获取的文件。
+   
+        HTTP/1.0 304 Not Modified  
+        Date: Thu, 04 Feb 2010 12:38:41 GMT  
+        Content-Type: text/html  
+        Expires: Thu, 04 Feb 2010 12:39:41 GMT  
+        Last-Modified: Thu, 04 Feb 2010 12:29:04 GMT  
+        Age: 28  
+        X-Cache: HIT from sy32-21.sina.com.cn  
+        Connection: close 
+        
+   如果服务器端资源已经更新的话，就返回正常的响应。
+    
 ## 持久连接
 
 我们知道 HTTP 协议采用“请求-应答”模式，当使用普通模式，即非 Keep-Alive 模式时，每个请求/应答客户和服务器都要新建一个连接，完成之后立即断开连接（HTTP协议为无连接的协议）；当使用 Keep-Alive 模式（又称持久连接、连接重用）时，Keep-Alive 功能使客户端到服务器端的连接持续有效，当出现对服务器的后继请求时，Keep-Alive 功能避免了建立或者重新建立连接。
@@ -234,6 +269,7 @@ HTTP Pipelining（管线化）是将多个 HTTP 请求整批提交的技术，�
 
 * [浅谈HTTP中Get与Post的区别](http://www.cnblogs.com/hyddd/archive/2009/03/31/1426026.html)
 * [http请求与http响应详细解析](http://www.cnblogs.com/loveyakamoz/archive/2011/07/22/2113614.html)
+* [HTTP 条件 Get (Conditional Get)](http://blog.csdn.net/luoleicn/article/details/5289496)
 * [HTTP中的长连接与短连接](http://www.cnblogs.com/cswuyg/p/3653263.html)
 * [HTTP Keep-Alive模式](http://www.cnblogs.com/skynet/archive/2010/12/11/1903347.html)
 * [HTTP 管线化(HTTP pipelining)](http://blog.csdn.net/dongzhiquan/article/details/6114040)
