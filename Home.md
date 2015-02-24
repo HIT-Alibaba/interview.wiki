@@ -52,7 +52,8 @@
 
 ### CocoaTouch
 
-1. [[CocoaTouch UIView初步|Cocoa-Touch-UIView-Basic]]
+1. [[CocoaTouch UIView|Cocoa-Touch-UIView-Basic]]
+2. [[CocoaTouch UIApplication|Cocoa-Touch-UIApplication]]
 
 ## Android
 
