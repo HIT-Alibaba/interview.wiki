@@ -37,3 +37,7 @@ UIApplication 的一个主要工作是处理用户事件，它会起一个队列
 8. `(void)applicationDidFinishLaunching:(UIApplication*)application`
 
     说明：当程序载入后执行
+
+参考资料：
+
+* [UIApplication 深入学习](http://www.cocoachina.com/ios/20121023/4958.html)
