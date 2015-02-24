@@ -24,7 +24,7 @@ UIApplication 的一个主要工作是处理用户事件，它会起一个队列
 
 5. `(void)applicationWillTerminate:(UIApplication *)application`
 
-    说明：当程序将要退出是被调用，通常是用来保存数据和一些退出前的清理工作。这个需要要设置 UIApplicationExitsOnSuspend 的键值。
+    说明：当程序将要退出是被调用，通常是用来保存数据和一些退出前的清理工作。这个需要设置 UIApplicationExitsOnSuspend 的键值。
 
 6. `(void)applicationDidReceiveMemoryWarning:(UIApplication *)application`
 
