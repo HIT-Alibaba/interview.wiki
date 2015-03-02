@@ -58,19 +58,19 @@
 
 
 ## Android（草稿）
-1.Android系统架构
-2.Activity/Service生命周期
-3.Android中的动画类型
-4.Handler机制
-5.Android线程之间、进程之间通信
-6.DVM与ART
-7.assest和raw文件夹与程序打包
-8.常用的五种布局方式
-9.Android中的广播机制
-10.设计模式与IoC(Inversion of Control)
-11.Android中长度单位
-12.Activity的4种启动模式
-13.什么是ANR，如何避免
-14.Intent的使用
+1. [[Android系统架构|Android-Arch]]
+2. Activity/Service生命周期
+3. Android中的动画类型
+4. Handler机制
+5. Android线程之间、进程之间通信
+6. DVM与ART
+7. assest和raw文件夹与程序打包
+8. 常用的五种布局方式
+9. Android中的广播机制
+10. 设计模式与IoC(Inversion of Control)
+11. Android中长度单位
+12. Activity的4种启动模式
+13. 什么是ANR，如何避免
+14. Intent的使用
 
 ## C/C++
