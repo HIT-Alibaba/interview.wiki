@@ -59,7 +59,7 @@
 
 ## Android（草稿）
 1. [[Android系统架构|Android-Arch]]
-2. Activity/Service生命周期
+2. [[Activity/Service生命周期|Activity-Service-Lifecircle]]
 3. Android中的动画类型
 4. Handler机制
 5. Android线程之间、进程之间通信
