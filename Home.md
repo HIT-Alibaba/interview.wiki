@@ -30,6 +30,9 @@
 
 ### 设计模式
 
+1. [[面向对象基础|OO-Basic]]
+
+
 ## iOS/Mac
 
 部分内容翻译自：[AustinChou/My-Knowledge-Base](https://github.com/AustinChou/My-Knowledge-Base/wiki) iOS/Mac 开发部分
