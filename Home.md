@@ -7,7 +7,7 @@
 1. [[HTTP 协议|HTTP]]
 2. [[TCP 协议|TCP]]
 3. [[IP 协议|IP]]
-4. [[Sockete 编程基础|Socket-Programming-Basic]]
+4. [[Socket 编程基础|Socket-Programming-Basic]]
 
 ### 数据结构与算法
 
@@ -15,10 +15,14 @@
 
 1. [[链表|Linked-List]]
 2. [[树|Tree]]
+3. [[哈希表|Hash-Table]]
 
 ##### 算法
 
-1. [[排序算法|Sorting]]
+1. [[排序|Sorting-Algorithm]]
+2. [[搜索|Search-Algorithm]]
+3. [[贪心|Greedy-Algorithm]]
+4. [[动态规划|Dynamic-Programming]]
 
 ### 体系结构与操作系统
 
