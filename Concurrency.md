@@ -227,7 +227,7 @@ V操作记为V(s)，其中s为一信号量，它执行时，主要完成以下�
 
 进程间通信可以有7种方式：
  
-pipe，named pipe，semophore,message queue,signal,shared memory,socket 
+pipe（管道），named pipe（命名管道），semophore（信号量）, message queue（消息队列）, signal（信号）,shared memory（共享内存）, socket（套接字）
 
 
 ## 线程 
