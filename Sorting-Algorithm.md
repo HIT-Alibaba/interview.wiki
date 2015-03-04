@@ -24,8 +24,8 @@
 
 * 选择排序（Selection Sort）— O(n²)
 * 希尔排序（Shell Sort）— O(nlogn)
-* 堆排序（Heapsort）— O(n log n)
-* 快速排序（Quicksort）— O(n log n) 期望时间, O(n2) 最坏情况; 对于大的、乱数串行一般相信是最快的已知排序
+* 堆排序（Heapsort）— O(nlogn)
+* 快速排序（Quicksort）— O(nlogn) 期望时间, O(n2) 最坏情况; 对于大的、乱数串行一般相信是最快的已知排序
 
 ### 参考资料
 
