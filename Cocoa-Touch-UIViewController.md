@@ -20,7 +20,7 @@ UIViewController（视图控制器），顾名思义，是 MVC 设计模式中�
     3. B viewDidDisappear  
     4. A viewDidAppear  
     
-可见
+可见 viewDidLoad 只会调用一次，再第二次跳回 Avc 的时候，AViewController 仍然存在于内存中，也就不需要 load 了。
 
 ### 参考资料
 
