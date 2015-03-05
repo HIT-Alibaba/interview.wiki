@@ -17,7 +17,11 @@ UIView 是按需绘制的，当整个视图或者视图的一部分由于布局�
 
 ### 视图的几何属性
 
-视图有 frame，center，bounds 等几个基本几何属性，其中 frame 和 center 的坐标位置都是相对于父视图的，bounds 是相对于自身的。
+视图有 frame，center，bounds 等几个基本几何属性，其中:
+
+* frame 使用的最多，其坐标位置都是相对于父视图的，可以用于确定本视图在父视图中的位置和其自身的大小
+* center 的坐标位置也是相对于父视图的，通常用于移动，旋转等动画操作
+* bounds 是相对于自身的，通常情况下就是（0,0,width,height)， bounds 的含义可以认为是当前 view 被允许绘制的范围
 
 ### 视图的 ContentMode
 
