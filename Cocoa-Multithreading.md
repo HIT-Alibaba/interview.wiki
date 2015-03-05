@@ -10,4 +10,5 @@ NSOperation 是一个抽象类，它封装了线程的细节实现，不需要�
 
 ### GCD
 
+GCD(Grand Central Dispatch) 是 Apple 开发的一个多核编程的解决方法。在 iOS4.0 开始之后才能使用。GCD 是一个替代诸如 NSThread, NSOperationQueue, NSInvocationOperation 等技术的很高效和强大的技术。
 
