@@ -67,9 +67,10 @@
 
 ### CocoaTouch
 
-1. [[CocoaTouch UIApplication|Cocoa-Touch-UIApplication]]
-2. [[CocoaTouch UIView|Cocoa-Touch-UIView-Basic]]
-3. [[CocoaTouch UIViewController|Cocoa-Touch-UIViewController]]
+1. [[CocoaTouch 事件处理|Cocoa-Touch-Event-Handling]]
+2. [[CocoaTouch UIApplication 基础|Cocoa-Touch-UIApplication]]
+3. [[CocoaTouch UIView 基础|Cocoa-Touch-UIView-Basic]]
+4. [[CocoaTouch UIViewController 基础|Cocoa-Touch-UIViewController]]
 
 
 ## Android（草稿）
