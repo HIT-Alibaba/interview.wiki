@@ -94,4 +94,4 @@ Trie 树常用于搜索提示。如当输入一个网址，可以自动搜索出
 * [平衡二叉树及其应用场景](http://blog.csdn.net/huiguixian/article/details/6360682)
 * [百度百科：B-树](http://baike.baidu.com/view/2228473.htm)
 * [前缀树](http://www.iteye.com/topic/1132573)
-* [百度百科：前缀树](http://baike.baidu.com/view/9875057.htm）
+* [百度百科：前缀树](http://baike.baidu.com/view/9875057.htm)
