@@ -88,5 +88,6 @@
 12. Activity的4种启动模式
 13. 什么是ANR，如何避免
 14. Intent的使用
+15. [[ListView原理与优化|ListView-Optimize]]
 
 ## C/C++
