@@ -225,10 +225,12 @@ V操作记为V(s)，其中s为一信号量，它执行时，主要完成以下�
 
 ### 进程间通信
 
-进程间通信可以有7种方式：
- 
-pipe，named pipe，semophore,message queue,signal,shared memory,socket 
+本地进程间通信的方式有很多，可以总结为下面四类：
 
+* 消息传递（管道、FIFO、消息队列）
+* 同步（互斥量、条件变量、读写锁、文件和写记录锁、信号量）
+* 共享内存（匿名的和具名的）
+* 远程过程调用（Solaris门和Sun RPC）
 
 ## 线程 
 

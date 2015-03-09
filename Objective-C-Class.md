@@ -192,6 +192,31 @@ Extension 可以认为是一种匿名的 Category， Extension 与 Category 有�
 2. Extension 可以在类中添加新的属性和实例变量，Category 不可以
 3. Extension 里添加的方法必须要有实现
 
+下面是一个 Extension 的例子：
+
+```objective-c
+@interface MyClass : NSObject  
+- (float)value;  
+@end  
+              
+@interface MyClass () { // 注意此处扩展的写法  
+    float value;  
+}  
+- (void)setValue:(float)newValue;  
+@end  
+       
+@implementation MyClass  
+       
+- (float)value {  
+    return value;  
+}  
+       
+- (void)setValue:(float)newValue {  
+    value = newValue;  
+}  
+@end 
+``` 
+
 ## 类的导入
 
 导入类可以使用 `#include` , `#import` 和 `@class` 三种方法，其区别如下：
