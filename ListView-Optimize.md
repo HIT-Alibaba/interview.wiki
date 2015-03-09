@@ -25,3 +25,8 @@ ListView的实现离不开Adapter。可以这么理解：ListView中给出了数
 2. 文件加载图片放在子线程实现，否则快速滑动屏幕会卡
 3. 开启网络访问等耗时操作需要开启新线程，应使用线程池避免资源浪费，最起码也要用AsyncTask。
 4. Bitmap从网络下载下来最好先放到文件系统中缓存。这样一是方便下一次加载根据本地uri直接找到，而是如果Bitmap过大，从本地缓存可以方便的使用Option.inSampleSize配合Bitmap.decodeFile(ui, options)或Bitmap.createScaledBitmap来进行内存压缩
+
+
+**原博文有非常好的代码示例: [ Listview异步加载图片之优化篇（有图有码有解释）](http://blog.chinaunix.net/uid-29134536-id-4094813.html)非常值得看看。
+
+此外Github上也有仓库：https://github.com/geniusgithub/SyncLoaderBitmapDemo
