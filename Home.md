@@ -82,7 +82,7 @@
 6. DVM与ART
 7. assest和raw文件夹与程序打包
 8. 常用的五种布局方式
-9. Android中的广播机制
+9. [[Android中的广播机制|Broadcast]]
 10. 设计模式与IoC(Inversion of Control)
 11. Android中长度单位
 12. Activity的4种启动模式
