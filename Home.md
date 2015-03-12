@@ -75,7 +75,7 @@
 
 ## Android（草稿）
 1. [[Android系统架构|Android-Arch]]
-2. Activity/Service生命周期
+2. [[Activity/Service生命周期|Activity-Service-Lifecircle]]
 3. Android中的动画类型
 4. Handler机制
 5. Android线程之间、进程之间通信
@@ -88,5 +88,6 @@
 12. Activity的4种启动模式
 13. 什么是ANR，如何避免
 14. Intent的使用
+15. [[ListView原理与优化|ListView-Optimize]]
 
 ## C/C++
