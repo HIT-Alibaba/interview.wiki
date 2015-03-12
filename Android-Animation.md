@@ -11,3 +11,7 @@ Android中的动画分为补间动画(Tweened Animation)和逐帧动画(Frame-by
 + Translate 平移
 
 这些动画是可以同时进行和顺次进行的。需要用到AnimationSet来实现。调用AnimationSet.addAnimation()即可。
+实现方法举例:
+'''
+(Button)btn_a = (Button)findViewById(...);
+'''
