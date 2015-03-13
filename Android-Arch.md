@@ -6,7 +6,7 @@
  + Linux内核(Linux Kernel)
 
 *安卓系统结构示意图*<br/>
-![Android System Architecture](/img/android-system-architecture.jpg)
+![Android System Architecture](https://github.com/HIT-Alibaba/interview/blob/master/img/android-system-architecture.jpg?raw=true)
 
 下面对每层进行详细说明
 
