@@ -8,7 +8,7 @@
 4. 其他
 
 首先在开头放出生命周期的一张总图：<br />
-![安卓Activity生命周期](https://raw.githubusercontent.com/zhaoguoquan94/Purified/master/Android/Purified/app/src/main/res/drawable-ldpi/ic_launcher.png)
+![安卓Activity生命周期](https://github.com/HIT-Alibaba/interview/blob/master/img/android-activity-lifecircle.jpg?raw=true)
 
 ###四种状态
 四种状态包括
