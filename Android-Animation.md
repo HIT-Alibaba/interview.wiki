@@ -134,10 +134,10 @@ JAVA的加载方式与第一种方法相同。
 
 本文参考博闻：
 
-+[.plist中各个key的含义](http://blog.csdn.net/laogong5i0/article/details/9293763) 
-+[Android游戏中的动画制作](http://www.embedu.org/Column/Column401.htm)
-+[Android研究院值游戏开发](http://www.xuanyusong.com/archives/242)
-+[用Animation-list实现逐帧动画](http://www.open-open.com/lib/view/open1344504946405.html)
++ [.plist中各个key的含义](http://blog.csdn.net/laogong5i0/article/details/9293763) 
++ [Android游戏中的动画制作](http://www.embedu.org/Column/Column401.htm)
++ [Android研究院值游戏开发](http://www.xuanyusong.com/archives/242)
++ [用Animation-list实现逐帧动画](http://www.open-open.com/lib/view/open1344504946405.html)
 
 最后放一张demo:<br/>
 ![动画demo](https://github.com/HIT-Alibaba/interview/blob/master/img/android-animation-demo.gif?raw=true)
