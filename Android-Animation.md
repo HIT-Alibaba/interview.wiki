@@ -54,3 +54,90 @@ btn.setOnClickListener(new OnClickListener(){
 文档连接http://developer.android.com/reference/android/view/animation/Animation.html
 
 ###逐帧动画
+这一部分只涉及非常基础的知识。逐帧动画适用于更高级的动画效果，原因可想而知。我们可以将每帧图片资源放到drawable下然后代码中canvas.drawBitmap(Bitmap, Matrix, Paint)进行动画播放，但这样就将动画资源与代码耦合，如果哪天美工说我要换一下效果就呵呵了。因此我们要做的是将资源等信息放入配置文件然后教会美工怎么改配置文件，这样才有时间去刷知乎而不被打扰^_^。
+大致分为两种方法：
+
++ 每一帧是一张png图片中
++ 所有动画帧都存在一张png图片中
+
+当然还有的专门的游戏公司有自己的动画编辑器，这里不加说明。
+####每一帧是一张png
+说的就是这个效果：<br/>
+![每一帧是一张png例图](https://github.com/HIT-Alibaba/interview/blob/master/img/android-animation-eachpng.jpg?raw=true)
+
+在animation1.xml文件中进行如下配置：
+```
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  android:oneshot="true"<!-- true表示只播放一次，false表示循环播放 -->
+  >
+    <item android:drawable="@drawable/hero_down_a" android:duration="70"></item>
+    <item android:drawable="@drawable/hero_down_b" android:duration="70"></item>
+    <item android:drawable="@drawable/hero_down_c" android:duration="70"></item>
+    <item android:drawable="@drawable/hero_down_d" android:duration="70"></item>
+</animation-list>
+```
+在JAVA文件中我们进行如下加载：
+```
+ImageView animationIV;
+AnimationDrawable animationDrawable;
+
+animationIV.setImageResource(R.drawable.animation1);
+animationDrawable = (AnimationDrawable) animationIV.getDrawable();
+animationDrawable.start();
+```
+注意动画的播放是按照xml文件中的顺序顺次播放，如果要考虑到循环播放的时候应该写两个xml一个正向一个反向才能很好地循环播放。
+
+####所有动画在一张png中
+说的就是这个效果：<br/>
+![所有动画放在一张png中](https://github.com/HIT-Alibaba/interview/blob/master/img/android-animation-onepng.jpg?raw=true)
+animation.xml的配置：
+```
+<key>010001.png</key>
+<dict>
+    <key>frame</key>
+    <string>{{378, 438}, {374, 144}}</string>
+    <key>offset</key>
+    <string>{-2, 7}</string>
+    <key>sourceColorRect</key>
+    <string>{{61, 51}, {374, 144}}</string>
+    <key>sourceSize</key>
+    <string>{500, 260}</string>
+</dict>
+<key>010002.png</key>
+<dict>
+    <key>frame</key>
+    <string>{{384, 294}, {380, 142}}</string>
+    <key>offset</key>
+    <string>{1, 7}</string>
+    <key>sourceColorRect</key>
+    <key>rotate</key>
+    <false/>
+    <string>{{61, 52}, {380, 142}}</string>
+    <key>sourceSize</key>
+    <string>{500, 260}</string>
+</dict>
+…
+```
+其中：
+
++ frame 指定在原图中截取的框大小；
++ offeset 指定原图中心与截图中心偏移的向量；
++ rotate若为true顺时针旋转90°；
++ sourceColorRect 截取原图透明部分的大小
++ sourceSize 原图大小
+
+JAVA的加载方式与第一种方法相同。
+
+在使用过程中一定要注意内存资源的回收和drawable的压缩，一不小心可能爆掉。
+
+本文参考博闻：
+
++[.plist中各个key的含义](http://blog.csdn.net/laogong5i0/article/details/9293763) 
++[Android游戏中的动画制作](http://www.embedu.org/Column/Column401.htm)
++[Android研究院值游戏开发](http://www.xuanyusong.com/archives/242)
++[用Animation-list实现逐帧动画](http://www.open-open.com/lib/view/open1344504946405.html)
+
+最后放一张demo:<br/>
+![动画demo](https://github.com/HIT-Alibaba/interview/blob/master/img/android-animation-demo.gif?raw=true)
