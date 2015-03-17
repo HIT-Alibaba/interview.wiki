@@ -89,5 +89,14 @@
 13. 什么是ANR，如何避免
 14. Intent的使用
 15. [[ListView原理与优化|ListView-Optimize]]
+16. ContentProvider实现原理
+17. 介绍Binder机制
+18. 匿名共享内存，使用场景
+19. Android如何实现自定义控件
+20. Android事件分发机制
+21. Socket和LocalSocket
+22. 如何加载大图片
 
 ## C/C++
+
+## Java
