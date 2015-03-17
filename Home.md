@@ -78,7 +78,7 @@
 2. [[Activity/Service生命周期|Activity-Service-Lifecircle]]
 3. [[Android中的动画(补帧与逐帧)|Android-Animation]]
 4. Handler机制
-5. Android线程之间、进程之间通信
+5. Android线程之间、Activity之间通信
 6. DVM与ART
 7. assest和raw文件夹与程序打包
 8. 常用的五种布局方式
@@ -87,15 +87,14 @@
 11. Android中长度单位
 12. [[Activity的4种启动模式|Android-LaunchMode]]
 13. 什么是ANR，如何避免
-14. Intent的使用
-15. [[ListView原理与优化|ListView-Optimize]]
-16. ContentProvider实现原理
-17. 介绍Binder机制
-18. 匿名共享内存，使用场景
-19. Android如何实现自定义控件
-20. Android事件分发机制
-21. Socket和LocalSocket
-22. 如何加载大图片
+14. [[ListView原理与优化|ListView-Optimize]]
+15. ContentProvider实现原理
+16. 介绍Binder机制
+17. 匿名共享内存，使用场景
+18. Android如何实现自定义控件
+19. Android事件分发机制
+20. Socket和LocalSocket
+21. 如何加载大图片
 
 ## C/C++
 
