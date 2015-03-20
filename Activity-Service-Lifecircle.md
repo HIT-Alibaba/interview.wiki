@@ -32,3 +32,25 @@
 完全被另一个Activity遮挡时处于停止状态,它仍然保留着所有的状态和成员信息。只是对用户不可见,当其他地方需要内存时它往往被系统杀掉。
 
 该状态由onStop()进入，如果被杀掉，可能进入onCreate()或onRestart()，如果彻底死亡，进入onDestroy()
+
+###Service生命周期
+Service有两种启动方式:
+
++ `startService()` 启动本地服务`Local Service`
++ `bindService()` 启动远程服务`Remote Service`
+
+远程服务允许暴露接口并让系统内不同程序相互注册调用。Local Service无法抵抗一些系统清理程序如MIUI自带的内存清除。
+
+具体如何防止自己的Service被杀死可以看这个博客[Android开发之如何保证Service不被杀掉（broadcast+system/app）](http://blog.csdn.net/mad1989/article/details/22492519)，已经做到很变态的程度了。此外今天看到[如何看待 MIUI 工程师袁军对 QQ 后台机制的评论？](http://www.zhihu.com/question/28876912#answer-12365467)，QQ的开启一个像素在前台的做法真的是…呵呵
+
+两种不同的启动方式决定了`Service`具有两种生命周期的可能（并非互斥的两种）。概括来说，`Service`在被创建之后都会进入回调`onCreate()`方法，随后根据启动方式分别回调`onStartCommand()`方法和`onBind()`方法。如果`Service`是经由`bindService()`启动，则需要所有client全部调用`unbindService()`才能将`Service`释放等待系统回收。
+
+一张图解释：
+
+![Service生命周期](https://github.com/HIT-Alibaba/interview/blob/master/img/android-service-lifecircle.png?raw=true)
+
+回调方法的结构下图解释的很明白：
+
+![Service回调方法](https://github.com/HIT-Alibaba/interview/blob/master/img/android-service-callback.png?raw=true)
+
+参考博客：[圣骑士Wind的博客：Android Service的生命周期](http://www.cnblogs.com/mengdd/archive/2013/03/24/2979944.html)
