@@ -120,6 +120,9 @@
 37. 设计一个网络请求框架(可以参考Volley框架)
 38. 网络图片加载框架(可以参考BitmapFun)
 39. Android里的LRU算法原理
+40. BrocastReceive里面可不可以执行耗时操作?
+41. Service onBindService 和startService 启动的区别
+42. 
 
 ## Android面试中问到Java、算法
 算法(很多是《编程之美》里的原题)：
@@ -154,5 +157,6 @@ Java
 15. OOM是怎么出现的，有哪几块JVM区域会产生OOM，如何解决(对于该问题，建议去《Java特种兵》的3.6章)
 16. Java里面的观察者模式实现
 17. 单例实现(我一般用enum写，不容易被挑毛病)
+18. 用Java模拟一个栈，并能够做到扩容，并且能有同步锁。（用数组实现）
 
 ## C/C++
