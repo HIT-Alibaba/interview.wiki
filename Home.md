@@ -21,8 +21,13 @@
 
 1. [[排序|Sorting-Algorithm]]
 2. [[搜索|Search-Algorithm]]
-3. [[贪心|Greedy-Algorithm]]
-4. [[动态规划|Dynamic-Programming]]
+3. [[字符串]]
+4. [[向量/矩阵]]
+5. [[随机]]
+
+##### 两种算法设计思想
+1. [[贪心|Greedy-Algorithm]]
+2. [[动态规划|Dynamic-Programming]]
 
 ### 体系结构与操作系统
 
@@ -31,6 +36,7 @@
 3. [[并发技术|Concurrency]]
 4. [[内存管理|Memory-Management]]
 5. [[磁盘与文件|Disk-And-File]]
+6. [[进程管理]]
 
 ### 数据库
 
@@ -38,7 +44,7 @@
 
 ### 编译原理
 
-1. [[编译器结构|Compiler-Arch]]
+1. [[编译器前端|Compiler-Arch]]
 
 ### 设计模式
 
