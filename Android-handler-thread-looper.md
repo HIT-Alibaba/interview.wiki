@@ -34,7 +34,7 @@
 下面给一段代码，通过Thread，Looper和Handler实现线程通信：
 
 ### MainActivity.java
-{% highlight java %}
+```
 public class MainActivity extends Activity {
 	public static final String TAG = "Main Acticity";
     Button btn = null;
@@ -75,11 +75,11 @@ public class MainActivity extends Activity {
         });
     }
 }
-{% endhighlight %}
+```
 
 ### MyHandlerThread.java
 
-{% highlight java %}
+```
 public class MyHandlerThread extends Thread {
     public static final String TAG = "MyHT";
 
@@ -100,7 +100,7 @@ public class MyHandlerThread extends Thread {
         Looper.loop();
     }
 }
-{% endhighlight %}
+```
 
 ***
 
@@ -114,7 +114,7 @@ Android为了方便对`Thread`和`Handler`进行封装，也就是`HandlerThread
 
 `HandlerThread`继承自`Thread`，说白了就是`Thread`加上一个一个`Looper`。分析下面的代码:
 
-{% highlight java %}
+```
 public class MyHandlerThread extends HandlerThread{
 	@Override
 	public void run(){
@@ -124,7 +124,7 @@ public class MyHandlerThread extends HandlerThread{
 		super.run();
 	}
 }
-{% endhighlight %}
+```
 
 会抛出`java.lang.RuntimeException: Only one Looper may be created per thread`错误。如果我们把super.run()注释掉就不会有这样的错误。显然在`super.run()`中进行了Looper的绑定。
 
