@@ -110,7 +110,7 @@
 28. Activity A 跳转到 Activity B，生命周期的执行过程是啥？(此处有坑 ActivityA的OnPause和ActivityB的onResume谁先执行)
 29. Android中Handler声明非静态对象会发出警告，为什么，非得是静态的？(Memory Leak)
 30. ListView使用过程中是否可以调用addView(不能，话说这题考来干啥。。。)
-31. [[HandlerThread的作用，请描述一下内部机制,并自己实现消息队列循环。(TODO)|]]
+31. [[HandlerThread的作用，请描述一下内部机制,并自己实现消息队列循环。|Android-handler-thread-looper]]
 32. Application类的作用
 33. View的绘制过程
 34. 广播注册后不解除注册会有什么问题？(内存泄露)
