@@ -1,10 +1,5 @@
----
-layout: post
-title: "Android的Thread, Handler和Looper"
-category: 技术
-description: 
-keywords: Android, 技术
----
+# Android中的Thread, Looper和Handler机制(附带HandlerThread与AsyncTask)
+
 ## Thread，Looper和Handler的关系
 
 与Windows系统一样，Android也是消息驱动型的系统。引用一下消息驱动机制的四要素：
